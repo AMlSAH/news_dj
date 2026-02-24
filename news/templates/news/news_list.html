@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Новости</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Новости</h1>
+        <p class="lead">Будь в курсе событий</p>
+        <hr>
+
+        {% for article in articles %}
+        <div class="article">
+            <h2>{{ article.title }}</h2>
+            <p>{{ article.text|truncatewords:50 }}</p>
+            {% if article.image %}
+                <img src="{{ article.image.url }}" alt="{{ article.title }}" style="max-width: 100%;">
+            {% endif %}
+            <p><small>Опубликовано: {{ article.published_at|date:"d.m.Y H:i" }}</small></p>
+            
+            <div class="tags">
+                {% for scope in article.scopes.all %}
+                    <span class="badge {% if scope.is_main %}badge-primary{% else %}badge-secondary{% endif %}">
+                        {{ scope.tag.name }}
+                    </span>
+                {% endfor %}
+            </div>
+            <hr>
+        </div>
+        {% empty %}
+        <p>Нет новостей.</p>
+        {% endfor %}
+    </div>
+</body>
+</html>
